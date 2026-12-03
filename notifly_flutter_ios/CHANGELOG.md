@@ -225,3 +225,8 @@
 # 2.6.2
 
 - Use Notifly iOS SDK `2.9.0` to migrate existing user and device identifiers from UserDefaults to Keychain.
+
+# 2.6.3
+
+- Use Notifly iOS SDK `2.10.1` from a GitHub release tag with its matching NotiflyCore XCFramework.
+- Require iOS 15.0 or later, matching the native SDK.

@@ -218,3 +218,7 @@
 # 2.6.2
 
 - Align with the Flutter 2.6.2 release. No public API changes.
+
+# 2.6.3
+
+- Align with the Flutter 2.6.3 release. No public API changes.
