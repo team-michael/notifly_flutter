@@ -13,13 +13,13 @@ See the [Setup Guide](https://docs.notifly.tech/en/developer-guide/flutter-sdk) 
 
 #### iOS with CocoaPods
 
-Set `platform :ios, '15.0'` or later in `ios/Podfile` and set the same deployment target in Xcode. For `notifly_flutter` 2.6.3, add the following declaration inside the existing `Runner` target in `ios/Podfile`.
+Set `platform :ios, '15.0'` or later in `ios/Podfile` and set the same deployment target in Xcode. For `notifly_flutter` 2.6.3, add the following declaration inside the existing `Runner` target in `ios/Podfile`. Replace any previous `notifly_sdk` declaration.
 
 ```ruby
 pod 'notifly_sdk', :git => 'https://github.com/team-michael/notifly-ios-sdk.git', :tag => '2.10.1'
 ```
 
-CocoaPods downloads the matching NotiflyCore XCFramework as part of `notifly_sdk`. If you use a notification service extension, use the same tag in the extension target.
+Remove any direct `notifly_core` declaration. The app SDK installs the matching NotiflyCore XCFramework. If you use a notification service extension, replace its existing Notifly declaration and use the same tag.
 
 ```ruby
 pod 'notifly_sdk_push_extension', :git => 'https://github.com/team-michael/notifly-ios-sdk.git', :tag => '2.10.1'
