@@ -222,3 +222,7 @@
 # 2.6.2
 
 - Use Notifly JS SDK `2.23.0` to encrypt persisted identifiers and refresh in-memory user state on initialization.
+
+# 2.6.3
+
+- Align the package and reported SDK versions with the Flutter 2.6.3 release.

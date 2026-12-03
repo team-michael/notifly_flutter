@@ -2,6 +2,9 @@
 minimum_ios_version = '15.0'
 platform :ios, minimum_ios_version
 
+notifly_repo = 'https://github.com/team-michael/notifly-ios-sdk.git'
+notifly_tag = '2.10.1'
+
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
@@ -30,12 +33,13 @@ flutter_ios_podfile_setup
 use_frameworks!
 
 target 'Runner' do
+  pod 'notifly_sdk', :git => notifly_repo, :tag => notifly_tag
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 end
 
 target 'NotiflyNotificationExtension' do
   use_frameworks! :linkage => :static
-  pod 'notifly_sdk_push_extension', '2.9.0'
+  pod 'notifly_sdk_push_extension', :git => notifly_repo, :tag => notifly_tag
 end
 
 post_install do |installer|

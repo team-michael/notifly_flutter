@@ -233,3 +233,7 @@
 # 2.6.2
 
 - Align the package and reported SDK versions with the Flutter 2.6.2 release.
+
+# 2.6.3
+
+- Align the package and reported SDK versions with the Flutter 2.6.3 release.
