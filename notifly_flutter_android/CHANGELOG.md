@@ -236,4 +236,6 @@
 
 # 2.6.3
 
+- Use Notifly Android SDK `1.25.0` to evaluate in-app popup segments, triggers, and cancellation conditions with the shared KMP Core.
+- Inherit fixes for popup targeting after an account switch and comparisons of campaign timestamps.
 - Align the package and reported SDK versions with the Flutter 2.6.3 release.

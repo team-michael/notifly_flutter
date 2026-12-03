@@ -6,5 +6,5 @@ class Config {
   static const String SDK_VERSION = '2.6.3';
 
   /// The dependency of the Javascript SDK being used.
-  static const String JAVASCRIPT_SDK_VERSION = 'notifly-js-sdk@2.23.0';
+  static const String JAVASCRIPT_SDK_VERSION = 'notifly-js-sdk@2.24.0';
 }
