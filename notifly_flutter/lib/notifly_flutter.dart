@@ -71,10 +71,13 @@ class NotiflyPlugin {
   }
 
   /// Initialize Notifly Flutter.
+  ///
+  /// Existing callers can pass [password] for source compatibility.
+  /// Its value is ignored and can be omitted.
   static Future<void> initialize({
     required String projectId,
     required String username,
-    required String password,
+    String? password,
   }) async {
     try {
       if (!_isInitialized) {
@@ -82,7 +85,7 @@ class NotiflyPlugin {
           _platform.channel.setMethodCallHandler(_handleMethodCall);
         }
 
-        await _platform.initialize(projectId, username, password);
+        await _platform.initialize(projectId, username, username);
         _wireInAppEvents();
 
         _isInitialized = true;

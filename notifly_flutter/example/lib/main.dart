@@ -115,7 +115,6 @@ class _MyAppState extends State<MyApp> {
     await NotiflyPlugin.initialize(
       projectId: dotenv.env['NOTIFLY_PROJECT_ID']!,
       username: dotenv.env['NOTIFLY_USERNAME']!,
-      password: dotenv.env['NOTIFLY_PASSWORD']!,
     );
 
     print('🔥 [Flutter] NotiflyPlugin initialized');
