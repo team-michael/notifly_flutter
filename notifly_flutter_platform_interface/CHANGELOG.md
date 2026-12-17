@@ -226,3 +226,7 @@
 # 2.7.0
 
 - Align the platform interface package with Flutter 2.7.0.
+
+# 2.7.1
+
+- Align the platform interface package with Flutter 2.7.1.

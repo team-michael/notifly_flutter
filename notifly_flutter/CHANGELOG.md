@@ -256,3 +256,7 @@
 
 - Make `password` optional in `NotiflyPlugin.initialize`. Existing calls can still pass it, and its value is ignored.
 - Use the Android, iOS, web, and platform interface packages at 2.6.3.
+
+# 2.7.1
+
+- Install the Web, iOS, Android, and platform interface packages at 2.7.1 by default.

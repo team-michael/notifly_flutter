@@ -233,3 +233,7 @@
 
 - Align the Web package and reported SDK version with Flutter 2.7.0.
 - Use `notifly_flutter_platform_interface` 2.7.0.
+
+# 2.7.1
+
+- Align the Web package and reported SDK versions with Flutter 2.7.1.
