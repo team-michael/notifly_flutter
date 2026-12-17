@@ -222,3 +222,7 @@
 # 2.6.3
 
 - Align with the Flutter 2.6.3 release. No public API changes.
+
+# 2.7.0
+
+- Align the platform interface package with Flutter 2.7.0.
