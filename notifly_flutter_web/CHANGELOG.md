@@ -228,3 +228,8 @@
 - Use Notifly JS SDK `2.24.0` to evaluate web popup segments, triggers, and cancellation conditions with the shared KMP Core.
 - Inherit fixes for event parameters passed as class instances and campaign changes received during page load.
 - Align the package and reported SDK versions with the Flutter 2.6.3 release.
+
+# 2.7.0
+
+- Align the Web package and reported SDK version with Flutter 2.7.0.
+- Use `notifly_flutter_platform_interface` 2.7.0.

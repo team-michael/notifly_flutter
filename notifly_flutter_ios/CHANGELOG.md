@@ -230,3 +230,8 @@
 
 - Use Notifly iOS SDK `2.10.1` from a GitHub release tag with its matching NotiflyCore XCFramework.
 - Require iOS 15.0 or later, matching the native SDK.
+
+# 2.7.0
+
+- Align the iOS package and reported SDK version with Flutter 2.7.0.
+- Use `notifly_flutter_platform_interface` 2.7.0.
