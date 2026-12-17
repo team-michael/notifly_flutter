@@ -251,3 +251,8 @@
 - Web: Use Notifly JS SDK `2.24.0` for shared KMP popup targeting, event parameter handling, and campaign sync fixes.
 - Use Notifly iOS SDK `2.10.1`. Follow the README to add the GitHub tag to your iOS app's Podfile and update the notification service extension if you use one.
 - Align the umbrella, Android, iOS, web, and platform interface packages at 2.6.3.
+
+# 2.7.0
+
+- Make `password` optional in `NotiflyPlugin.initialize`. Existing calls can still pass it, and its value is ignored.
+- Use the Android, iOS, web, and platform interface packages at 2.6.3.

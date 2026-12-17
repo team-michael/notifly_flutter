@@ -2,10 +2,9 @@
 
 Demonstrates how to use the notifly_flutter plugin.
 
-Make sure you have .env with the followings:
+Create a `.env` file in the example directory with these values.
 
 ```
 NOTIFLY_PROJECT_ID=...
 NOTIFLY_USERNAME=...
-NOTIFLY_PASSWORD=...
 ```
