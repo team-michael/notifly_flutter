@@ -71,6 +71,11 @@ abstract class NotiflyFlutterPlatform extends PlatformInterface {
     throw UnimplementedError();
   }
 
+  /// Controls custom event uploads while keeping local event processing active.
+  Future<void> setEventLoggingEnabled(bool enabled) {
+    throw UnimplementedError();
+  }
+
   /// Track an event.
   Future<void> trackEvent(
     String eventName,

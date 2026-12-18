@@ -260,3 +260,8 @@
 # 2.7.1
 
 - Install the Web, iOS, Android, and platform interface packages at 2.7.1 by default.
+
+# 2.8.0
+
+- Add `NotiflyPlugin.setEventLoggingEnabled(bool enabled)` to control custom event uploads on Android, iOS and Web. Local event counts, popup evaluation and SDK-generated events continue when uploads are disabled.
+- Use Android SDK `1.28.0`, iOS SDK `2.13.0` and JS SDK `2.25.0`. Update your iOS Podfile to tag `2.13.0` for the app and any notification service extension.

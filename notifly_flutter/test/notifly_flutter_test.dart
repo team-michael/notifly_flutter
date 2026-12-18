@@ -38,6 +38,40 @@ void main() {
       });
     });
 
+    test('forwards custom events while uploads are disabled', () async {
+      const params = {'category': 'books'};
+      const keys = ['category'];
+      when(() => notiflyFlutterPlatform.setEventLoggingEnabled(any()))
+          .thenAnswer((_) async {});
+      when(() => notiflyFlutterPlatform.trackEvent('view', params, keys))
+          .thenAnswer((_) async {});
+
+      await NotiflyPlugin.setEventLoggingEnabled(false);
+      await NotiflyPlugin.trackEvent(
+        eventName: 'view',
+        eventParams: params,
+        segmentationEventParamKeys: keys,
+      );
+      await NotiflyPlugin.setEventLoggingEnabled(true);
+
+      verifyInOrder([
+        () => notiflyFlutterPlatform.setEventLoggingEnabled(false),
+        () => notiflyFlutterPlatform.trackEvent('view', params, keys),
+        () => notiflyFlutterPlatform.setEventLoggingEnabled(true),
+      ]);
+      verifyNoMoreInteractions(notiflyFlutterPlatform);
+    });
+
+    test('reports a failed upload setting to the caller', () async {
+      when(() => notiflyFlutterPlatform.setEventLoggingEnabled(false))
+          .thenAnswer((_) async => throw StateError('bridge unavailable'));
+
+      await expectLater(
+        NotiflyPlugin.setEventLoggingEnabled(false),
+        throwsStateError,
+      );
+    });
+
     test('accepts a legacy password without forwarding it', () async {
       const projectId = 'test-project';
       const username = 'test-user';

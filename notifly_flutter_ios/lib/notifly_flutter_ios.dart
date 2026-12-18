@@ -66,6 +66,13 @@ class NotiflyFlutterIOS extends NotiflyFlutterPlatform {
   }
 
   @override
+  Future<void> setEventLoggingEnabled(bool enabled) {
+    return channel.invokeMethod<void>('setEventLoggingEnabled', {
+      'enabled': enabled,
+    });
+  }
+
+  @override
   Future<void> trackEvent(
     String eventName,
     Map<String, Object>? eventParams,

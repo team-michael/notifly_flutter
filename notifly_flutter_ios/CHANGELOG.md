@@ -239,3 +239,7 @@
 # 2.7.1
 
 - Align the iOS package and reported SDK versions with Flutter 2.7.1.
+
+# 2.8.0
+
+- Forward `setEventLoggingEnabled` to Notifly iOS SDK `2.13.0` and use its passwordless initializer. Update your app and any notification service extension to the same Git tag.

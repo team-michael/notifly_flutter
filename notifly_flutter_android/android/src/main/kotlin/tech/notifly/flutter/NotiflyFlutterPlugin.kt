@@ -203,6 +203,18 @@ class NotiflyFlutterPlugin : FlutterPlugin, MethodCallHandler, ActivityAware, St
                     }
                 }
 
+                "setEventLoggingEnabled" -> {
+                    errorCodeOnError = "SET_EVENT_LOGGING_ENABLED_FAILED"
+                    errorMessageOnError = "Failed to set custom event uploads"
+
+                    val enabled = call.argument<Boolean>("enabled")
+                        ?: throw IllegalArgumentException("enabled was not provided")
+                    Notifly.setEventLoggingEnabled(enabled)
+                    runOnMainThread {
+                        result.success(true)
+                    }
+                }
+
                 "trackEvent" -> {
                     errorCodeOnError = "TRACK_EVENT_FAILED"
                     errorMessageOnError = "Failed to track event"
@@ -285,12 +297,10 @@ class NotiflyFlutterPlugin : FlutterPlugin, MethodCallHandler, ActivityAware, St
             ?: throw IllegalArgumentException("ProjectId was not provided")
         val username = call.argument<String>("username")
             ?: throw IllegalArgumentException("Username was not provided")
-        val password = call.argument<String>("password")
-            ?: throw IllegalArgumentException("Password was not provided")
 
         Notifly.setSdkType(NotiflyControlTokenImpl(), NotiflySdkWrapperType.FLUTTER)
         Notifly.setSdkVersion(NotiflyControlTokenImpl(), NOTIFLY_FLUTTER_PLUGIN_VERSION)
-        Notifly.initialize(context!!, projectId, username, password)
+        Notifly.initialize(context!!, projectId, username)
 
         android.util.Log.i("NotiflyFlutterPlugin", "🚀 [Notifly] Initialized (project: $projectId)")
     }

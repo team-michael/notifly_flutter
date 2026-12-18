@@ -125,6 +125,19 @@ class NotiflyFlutterAndroid extends NotiflyFlutterPlatform {
   }
 
   @override
+  Future<void> setEventLoggingEnabled(bool enabled) async {
+    final success = await channel.invokeMethod<bool>('setEventLoggingEnabled', {
+      'enabled': enabled,
+    });
+    if (success != true) {
+      throw PlatformException(
+        code: 'SET_EVENT_LOGGING_ENABLED_FAILED',
+        message: 'Setting custom event uploads failed',
+      );
+    }
+  }
+
+  @override
   Future<void> trackEvent(
     String eventName,
     Map<String, Object>? eventParams,
