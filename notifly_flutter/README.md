@@ -16,13 +16,13 @@ See the [Setup Guide](https://docs.notifly.tech/en/developer-guide/flutter-sdk) 
 Set `platform :ios, '15.0'` or later in `ios/Podfile` and set the same deployment target in Xcode. Add the following declaration inside the existing `Runner` target in `ios/Podfile`. Replace any previous `notifly_sdk` declaration.
 
 ```ruby
-pod 'notifly_sdk', :git => 'https://github.com/team-michael/notifly-ios-sdk.git', :tag => '2.10.1'
+pod 'notifly_sdk', :git => 'https://github.com/team-michael/notifly-ios-sdk.git', :tag => '2.13.0'
 ```
 
 Remove any direct `notifly_core` declaration. The app SDK installs the matching NotiflyCore XCFramework. If you use a notification service extension, replace its existing Notifly declaration and use the same tag.
 
 ```ruby
-pod 'notifly_sdk_push_extension', :git => 'https://github.com/team-michael/notifly-ios-sdk.git', :tag => '2.10.1'
+pod 'notifly_sdk_push_extension', :git => 'https://github.com/team-michael/notifly-ios-sdk.git', :tag => '2.13.0'
 ```
 
 Run `flutter pub get`, then run the command for your setup in the `ios` directory.
@@ -41,6 +41,20 @@ await NotiflyPlugin.initialize(
   username: 'YOUR_USERNAME',
 );
 ```
+
+### Custom event uploads
+
+Use `setEventLoggingEnabled` before initialization or at runtime. Await the change before calling `trackEvent`.
+
+```dart
+await NotiflyPlugin.setEventLoggingEnabled(false);
+await NotiflyPlugin.trackEvent(eventName: 'product_viewed');
+await NotiflyPlugin.setEventLoggingEnabled(true);
+```
+
+Uploads default to enabled on each app launch or page load. The setting stays in memory across user changes. Earlier uploads and retries continue, and re-enabling uploads never sends skipped events.
+
+Local counts, parameter filters, popup triggers and cancellations still work. SDK-generated events such as popup impressions and clicks still upload. Skipped events do not contribute to server-side segments, journeys or conversion reports. Server-rendered popups may still send the triggering event name and parameters to the rendering service.
 
 ### Change Log
 See the [changelog](https://pub.dev/packages/notifly_flutter/changelog) for a complete change log of every released version.

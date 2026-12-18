@@ -230,3 +230,7 @@
 # 2.7.1
 
 - Align the platform interface package with Flutter 2.7.1.
+
+# 2.8.0
+
+- Add `setEventLoggingEnabled(bool enabled)` to the platform interface and method channel.

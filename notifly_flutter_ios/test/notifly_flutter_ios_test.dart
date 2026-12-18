@@ -32,6 +32,16 @@ void main() {
       expect(NotiflyFlutterPlatform.instance, isA<NotiflyFlutterIOS>());
     });
 
+    test('setEventLoggingEnabled forwards both boolean values', () async {
+      await notiflyFlutter.setEventLoggingEnabled(false);
+      await notiflyFlutter.setEventLoggingEnabled(true);
+
+      expect(log, [
+        isMethodCall('setEventLoggingEnabled', arguments: {'enabled': false}),
+        isMethodCall('setEventLoggingEnabled', arguments: {'enabled': true}),
+      ]);
+    });
+
     test('getPlatformName returns correct name', () async {
       final name = await notiflyFlutter.getPlatformName();
       expect(

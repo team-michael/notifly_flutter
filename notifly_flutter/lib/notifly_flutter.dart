@@ -226,6 +226,17 @@ class NotiflyPlugin {
     }
   }
 
+  /// Controls uploads of custom events recorded with [trackEvent].
+  ///
+  /// Defaults to true on each app launch or page load. This setting can be
+  /// changed before initialization and stays in memory across user changes.
+  /// Local counts, in-app triggers, cancellations and SDK events still work.
+  /// Earlier uploads continue. Skipped events are never sent on re-enabling.
+  /// Server-rendered popups may still send the event name and parameters.
+  static Future<void> setEventLoggingEnabled(bool enabled) {
+    return _platform.setEventLoggingEnabled(enabled);
+  }
+
   /// Track an event.
   static Future<void> trackEvent({
     required String eventName,

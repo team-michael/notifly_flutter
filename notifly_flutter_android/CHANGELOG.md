@@ -248,3 +248,7 @@
 # 2.7.1
 
 - Align the Android package and reported SDK versions with Flutter 2.7.1.
+
+# 2.8.0
+
+- Forward `setEventLoggingEnabled` to Notifly Android SDK `1.28.0` and use its passwordless initializer.

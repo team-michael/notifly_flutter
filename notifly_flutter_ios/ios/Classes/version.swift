@@ -1,4 +1,4 @@
 import Foundation
 struct Constants {
-    static let SDK_VERSION: String = "2.7.1"
+    static let SDK_VERSION: String = "2.8.0"
 }

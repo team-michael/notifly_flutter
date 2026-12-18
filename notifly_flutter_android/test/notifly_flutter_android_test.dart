@@ -21,6 +21,8 @@ void main() {
         switch (methodCall.method) {
           case 'getPlatformName':
             return kPlatformName;
+          case 'setEventLoggingEnabled':
+            return true;
           default:
             return null;
         }
@@ -30,6 +32,16 @@ void main() {
     test('can be registered', () {
       NotiflyFlutterAndroid.registerWith();
       expect(NotiflyFlutterPlatform.instance, isA<NotiflyFlutterAndroid>());
+    });
+
+    test('setEventLoggingEnabled forwards both boolean values', () async {
+      await notiflyFlutter.setEventLoggingEnabled(false);
+      await notiflyFlutter.setEventLoggingEnabled(true);
+
+      expect(log, [
+        isMethodCall('setEventLoggingEnabled', arguments: {'enabled': false}),
+        isMethodCall('setEventLoggingEnabled', arguments: {'enabled': true}),
+      ]);
     });
 
     test('getPlatformName returns correct name', () async {

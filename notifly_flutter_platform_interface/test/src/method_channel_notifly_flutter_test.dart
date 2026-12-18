@@ -32,6 +32,16 @@ void main() {
 
     tearDown(log.clear);
 
+    test('setEventLoggingEnabled forwards both boolean values', () async {
+      await methodChannelNotiflyFlutter.setEventLoggingEnabled(false);
+      await methodChannelNotiflyFlutter.setEventLoggingEnabled(true);
+
+      expect(log, [
+        isMethodCall('setEventLoggingEnabled', arguments: {'enabled': false}),
+        isMethodCall('setEventLoggingEnabled', arguments: {'enabled': true}),
+      ]);
+    });
+
     test('getPlatformName', () async {
       final platformName = await methodChannelNotiflyFlutter.getPlatformName();
       expect(

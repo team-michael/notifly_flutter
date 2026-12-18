@@ -237,3 +237,7 @@
 # 2.7.1
 
 - Align the Web package and reported SDK versions with Flutter 2.7.1.
+
+# 2.8.0
+
+- Forward `setEventLoggingEnabled` to Notifly JS SDK `2.25.0`. Apply the latest setting received before the SDK loads when the script is ready.

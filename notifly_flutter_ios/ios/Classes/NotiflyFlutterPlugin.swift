@@ -28,12 +28,11 @@ public class NotiflyFlutterPlugin: NSObject, FlutterPlugin, FlutterStreamHandler
     case "initialize":
       if let arguments = call.arguments as? [String: Any],
         let projectId = arguments["projectId"] as? String,
-        let username = arguments["username"] as? String,
-        let password = arguments["password"] as? String {
+        let username = arguments["username"] as? String {
 
         Notifly.setSdkType(type: "flutter")
         Notifly.setSdkVersion(version: Constants.SDK_VERSION)
-        Notifly.initialize(projectId: projectId, username: username, password: password)
+        Notifly.initialize(projectId: projectId, username: username)
 
         print("🚀 [Notifly] Initialized (project: \(projectId))")
       } else {
@@ -97,6 +96,15 @@ public class NotiflyFlutterPlugin: NSObject, FlutterPlugin, FlutterStreamHandler
       } else {
         log(funcName: "setTimezone", message: "Invalid arguments")
       }
+      result(nil)
+
+    case "setEventLoggingEnabled":
+      guard let arguments = call.arguments as? [String: Any],
+        let enabled = arguments["enabled"] as? Bool else {
+        result(FlutterError(code: "INVALID_ARGUMENT", message: "enabled must be a boolean", details: nil))
+        return
+      }
+      Notifly.setEventLoggingEnabled(enabled)
       result(nil)
 
     case "trackEvent":

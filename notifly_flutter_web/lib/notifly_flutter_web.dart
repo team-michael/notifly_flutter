@@ -11,6 +11,9 @@ import 'constants.dart' as NOTIFLY_CONSTANTS;
 
 /// The implementation of [NotiflyFlutterPlatform].
 class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
+  js.JsObject? _sdk;
+  bool? _pendingEventLoggingEnabled;
+
   /// The method channel used to interact with the native platform.
   NotiflyFlutterWeb() {
     channel = const MethodChannel('notifly_flutter_web');
@@ -27,7 +30,6 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     String username,
     String password,
   ) async {
-    final completer = Completer<void>();
     final script = ScriptElement()
       ..async = true
       ..type = 'text/javascript'
@@ -72,8 +74,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
       }
     ''';
     document.head!.append(script);
-    await window.on['notiflyLoaded'].first.then((_) => completer.complete());
-    return completer.future;
+    await window.on['notiflyLoaded'].first;
+    _sdk = js.context['notifly'] as js.JsObject;
+    final pending = _pendingEventLoggingEnabled;
+    if (pending != null) {
+      await setEventLoggingEnabled(pending);
+      _pendingEventLoggingEnabled = null;
+    }
   }
 
   @override
@@ -82,13 +89,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     js.context.callMethod('callNotiflyMethod', [
       'requestPermission',
       null,
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to request permission');
         }
-      }),
+      },
     ]);
     return completer.future;
   }
@@ -99,13 +106,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     js.context.callMethod('callNotiflyMethod', [
       'setUserId',
       js.JsArray.from([jsonEncode(userId)]),
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to set user id');
         }
-      }),
+      },
     ]);
     return completer.future;
   }
@@ -116,13 +123,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     js.context.callMethod('callNotiflyMethod', [
       'setUserProperties',
       js.JsArray.from([jsonEncode(params)]),
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to set user properties');
         }
-      }),
+      },
     ]);
     return completer.future;
   }
@@ -133,13 +140,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     js.context.callMethod('callNotiflyMethod', [
       'setEmail',
       js.JsArray.from([jsonEncode(email)]),
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to set email');
         }
-      }),
+      },
     ]);
     return completer.future;
   }
@@ -150,13 +157,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     js.context.callMethod('callNotiflyMethod', [
       'setPhoneNumber',
       js.JsArray.from([jsonEncode(phoneNumber)]),
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to set phone number');
         }
-      }),
+      },
     ]);
     return completer.future;
   }
@@ -167,15 +174,26 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
     js.context.callMethod('callNotiflyMethod', [
       'setTimezone',
       js.JsArray.from([jsonEncode(timezone)]),
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to set user properties');
         }
-      }),
+      },
     ]);
     return completer.future;
+  }
+
+  @override
+  Future<void> setEventLoggingEnabled(bool enabled) async {
+    final sdk = _sdk;
+    if (sdk == null) {
+      // The browser SDK is loaded by initialize. Only the latest setting matters.
+      _pendingEventLoggingEnabled = enabled;
+      return;
+    }
+    sdk.callMethod('setEventLoggingEnabled', [enabled]);
   }
 
   @override
@@ -192,13 +210,13 @@ class NotiflyFlutterWeb extends NotiflyFlutterPlatform {
         jsonEncode(eventParams),
         jsonEncode(segmentationEventParamKeys),
       ]),
-      js.allowInterop((bool suc) {
+      (bool suc) {
         if (suc == true) {
           completer.complete();
         } else {
           completer.completeError('Failed to track event');
         }
-      }),
+      },
     ]);
     return completer.future;
   }
