@@ -135,7 +135,7 @@ jobs:
 
       - name: Create pull request
         if: env.NO_CHANGES != 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const defaultBranch = context.payload.repository.default_branch;
