@@ -25,7 +25,7 @@ dependencies:
   #   path: ../notifly_flutter_platform_interface # Remove this line if you wish to publish to pub.dev
 
 dev_dependencies:
-  dart_style: ^2.2.1
+  dart_style: ">=2.2.1 <4.0.0"
   flutter_test:
     sdk: flutter
   plugin_platform_interface: ^2.1.1
